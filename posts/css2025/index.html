@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Новый CSS: что уже можно использовать в продакшене в 2025 | good-gis blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.
+Эта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.
+Читайте, тестируйте, делитесь лайфхаками! 🔥
+Container Queries
+Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в отличие от запросов стилей.
+Проблема:">
+<meta name="author" content="good-gis">
+<link rel="canonical" href="https://good-gis.github.io/posts/css2025/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.da3211e5ef867bf2b75fd5a6515cfed7195c011e8ab735694e203810a827097b.css" integrity="sha256-2jIR5e&#43;Ge/K3X9WmUVz&#43;1xlcAR6KtzVpTiA4EKgnCXs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://good-gis.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://good-gis.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://good-gis.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://good-gis.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://good-gis.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://good-gis.github.io/posts/css2025/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://good-gis.github.io/posts/css2025/">
+  <meta property="og:site_name" content="good-gis blog">
+  <meta property="og:title" content="Новый CSS: что уже можно использовать в продакшене в 2025">
+  <meta property="og:description" content="Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.
+Эта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.
+Читайте, тестируйте, делитесь лайфхаками! 🔥
+Container Queries Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в отличие от запросов стилей.
+Проблема:">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-03-04T12:53:37+03:00">
+    <meta property="article:modified_time" content="2025-03-04T12:53:37+03:00">
+    <meta property="og:image" content="https://good-gis.github.io/css2025.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://good-gis.github.io/css2025.jpeg">
+<meta name="twitter:title" content="Новый CSS: что уже можно использовать в продакшене в 2025">
+<meta name="twitter:description" content="Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.
+Эта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.
+Читайте, тестируйте, делитесь лайфхаками! 🔥
+Container Queries
+Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в отличие от запросов стилей.
+Проблема:">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://good-gis.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Новый CSS: что уже можно использовать в продакшене в 2025",
+      "item": "https://good-gis.github.io/posts/css2025/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Новый CSS: что уже можно использовать в продакшене в 2025",
+  "name": "Новый CSS: что уже можно использовать в продакшене в 2025",
+  "description": "Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.\nЭта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.\nЧитайте, тестируйте, делитесь лайфхаками! 🔥\nContainer Queries Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в отличие от запросов стилей.\nПроблема:\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.\nЭта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.\nЧитайте, тестируйте, делитесь лайфхаками! 🔥\nContainer Queries Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в отличие от запросов стилей.\nПроблема:\nМы используем media query, чтобы показать отличную версию компонента на мобильном устройстве по сравнению с десктопом.\nНо современный веб-дизайн мало имеет отношения к области просмотра или размеру экрана. Речь идет о размере родительского контейнера.\nНам хочется делать fluid-компоненты, которые меняют свои размеры в зависимости от родительского контейнера, а не ширины экрана.\nС помощью CSS Container Queries мы можем решить вышеописанную проблему и сделать компонент fluid. Это значит, что мы можем поместить компонент в узкий родительский контейнер, и он превратится в сложенную версию, или поместить его в широкий контейнер, и он превратится в горизонтальную версию.\n🔗 Версии браузеров, поддерживающих Container Queries\n:has Проблема:\nДля понимания :has важно помнить, что CSS применяет стили каскадом, который идет слева направо. Последний элемент в объявлении стилизуется.\nНапример, по локатору main article strong { ... } будут стилизованы только элементы strong.\nА что, если мы хотим стилизовать main при условии, что strong существует в HTML?\n\u003cmain\u003e \u003carticle\u003e \u003cp\u003eSome text\u003c/p\u003e \u003cstrong\u003eMy strong text\u003c/strong\u003e \u003cp\u003eSome text\u003c/p\u003e \u003c/article\u003e \u003c/main\u003e Для этого используется :has, который проверит наличие элемента:\nmain:has(strong) { /* change main style */ } Также можно имитировать логические операторы, такие как \u0026\u0026 и ||, для проверки нескольких условий.\nНапример, если в main есть p и есть strong (\u0026\u0026):\nmain:has(p):has(strong) { color: red; } Если main имеет p или имеет strong (||):\nmain:has(p, strong) { color: red; } Но это ещё не всё: :has в сочетании с селекторами CSS, такими как +, ~, \u003e, или другими псевдоселекторами, такими как :nth-child() или :not(), открывает новые возможности.\nПример отрицательной проверки:\nmain:not(:has(strong)) { /* change main style */ } 🔗 Версии браузеров, поддерживающих функцию :has()\n:is() и :where() Проблема:\nКогда нам требуется объединить несколько селекторов в одно правило, приходится писать длинные локаторы.\nДля упрощения кода есть два псевдокласса: :is() и :where(). Рассмотрим примеры:\n/* Без :is() */ header h1, main h1, footer h1 { color: red; } /* С :is() */ :is(header, main, footer) h1 { color: red; } /* Без :where() */ nav a:hover, .sidebar a:hover { color: blue; } /* С :where() */ :where(nav, .sidebar) a:hover { color: blue; } :is() — группирует селекторы без потери специфичности. :where() — так же группирует селекторы, но позволяет легко их переписать. Специфичность:\n:is() — равна специфичности самого конкретного селектора в списке. Например, :is(.class, #id) будет иметь специфичность как #id. :where() — всегда имеет нулевую специфичность. 🔗 Версии браузеров, поддерживающих :is()\n🔗 Версии браузеров, поддерживающих :where()\nCSS Comparison Functions Проблема:\nНам нужен размер шрифта 16px на мобильных и 24px на десктопе. А между ними — 10 медиа-запросов, чтобы плавно увеличивать. И так для каждого свойства: отступы, гриды, паддинги во флексах.\nДля решения этой проблемы появились CSS Comparison Functions: min(), max(), clamp().\nОни автоматически рассчитывают промежуточные значения без кучи медиа-запросов:\n.title { /* От 16px (на экранах ≤ 320px) до 24px (на экранах ≥ 1200px) */ font-size: clamp(16px, 4vw + 0.5rem, 24px); } Как это работает:\nclamp(min, ideal, max) — подбирает значение между min и max, пропорционально изменяя ideal (например, 4vw + 0.5rem). min() и max() — выбирают минимальное/максимальное значение из списка. Если вам интересно подробнее посмотреть, как это работает, посетите сайт Utopia, на котором есть простые в использовании инструменты для создания функций сравнения. Вы можете напрямую ввести значения, заданные дизайнером, и получить clamp()-код в виде CSS-переменных.\n🔗 Версии браузеров, поддерживающих CSS Comparison Functions\nLogical Properties Проблема:\nМногие CSS-свойства используют физические направления для установки значений: margin-top, padding-right, border-left.\nЭти свойства не учитывают переключение направления чтения с помощью свойств direction, text-orientation, writing-mode, что используется в некоторых языках, например, арабском, иврите и т.д.\nНапример, отступ, расположенный слева от текста, останется слева, даже если направление чтения текста будет изменено. Логические свойства устанавливают значения по осям X (inline) и Y (block), что позволяет избежать этой проблемы.\nНаиболее распространенные замены:\nФизическое свойство Логический аналог height / width block-size / inline-size max-width / min-width max-inline-size / min-inline-size max-height / min-height max-block-size / min-block-size margin-left / margin-right margin-inline-start / margin-inline-end padding-top / padding-bottom padding-block-start / padding-block-end top / bottom inset-block-start / inset-block-end left / right inset-inline-start / inset-inline-end 🔗 Версии браузеров, поддерживающих Logical Properties\nSubgrid Проблема:\nSubgrid в CSS решает проблему выравнивания вложенных сеток. Допустим, у нас есть карточка товара, которая должна растягиваться на 3 колонки основной сетки. Внутри неё есть изображение, заголовок, описание и цена. Без Subgrid их пришлось бы выравнивать вручную, и при изменении основной сетки всё «поехало» бы.\nbody { display: grid; place-items: center; min-height: 100vh; } .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; } .card { display: grid; grid-template-rows: subgrid; grid-row: span 4; } Subgrid избавляет от ручного пересчёта размеров и гарантирует, что вложенные элементы всегда синхронны с основной сеткой. Больше никаких кривых отступов!\n🔗 Версии браузеров, поддерживающих Subgrid\nМаленькие фичи, но заметные Flexbox gap\ngap упрощает создание промежутков между элементами. Работает так же, как в Grid, и теперь поддерживается во Flexbox.\nДинамическая единица viewport height — dvh\nУчитывает адресную строку и пользовательский интерфейс браузера, в отличие от vh, который этого не делал.\nMedia Queries Range Syntax\nПозволяет использовать операторы математического сравнения: \u003e, \u003c, \u003e=, \u003c= в медиа-запросах.\nПример: @media (width \u003c= 1140px) { ... }\n",
+  "wordCount" : "903",
+  "inLanguage": "en",
+  "image":"https://good-gis.github.io/css2025.jpeg","datePublished": "2025-03-04T12:53:37+03:00",
+  "dateModified": "2025-03-04T12:53:37+03:00",
+  "author":{
+    "@type": "Person",
+    "name": "good-gis"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://good-gis.github.io/posts/css2025/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "good-gis blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://good-gis.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://good-gis.github.io/" accesskey="h" title="good-gis blog (Alt + H)">good-gis blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Новый CSS: что уже можно использовать в продакшене в 2025
+    </h1>
+    <div class="post-meta"><span title='2025-03-04 12:53:37 +0300 MSK'>March 4, 2025</span>&nbsp;·&nbsp;<span>good-gis</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="https://good-gis.github.io/css2025.jpeg" alt="New CSS 2025">
+        
+</figure>
+  <div class="post-content"><p>Последние годы CSS взорвался новинками! 💥 Среди них — фичи, которые меняют подход к вёрстке и уже поддерживаются всеми современными браузерами.</p>
+<p>Эта шпаргалка — наш топ CSS-инструментов, которые стоит внедрить в продакшн-код в 2025.</p>
+<p>Читайте, тестируйте, делитесь лайфхаками! 🔥</p>
+<h2 id="container-queries">Container Queries<a hidden class="anchor" aria-hidden="true" href="#container-queries">#</a></h2>
+<p>Контейнерные запросы включают две отдельные функции: запросы размера (size queries) и запросы стилей (style queries). Мы планируем использовать только запросы размера, которые имеют широкую поддержку, в <a href="https://caniuse.com/css-container-queries-style">отличие от запросов стилей</a>.</p>
+<p><strong>Проблема:</strong></p>
+<p>Мы используем media query, чтобы показать отличную версию компонента на мобильном устройстве по сравнению с десктопом.</p>
+<p>Но современный веб-дизайн мало имеет отношения к области просмотра или размеру экрана. Речь идет о размере родительского контейнера.</p>
+<p>Нам хочется делать fluid-компоненты, которые меняют свои размеры в зависимости от родительского контейнера, а не ширины экрана.</p>
+<p>С помощью CSS Container Queries мы можем решить вышеописанную проблему и сделать компонент fluid. Это значит, что мы можем поместить компонент в узкий родительский контейнер, и он превратится в сложенную версию, или поместить его в широкий контейнер, и он превратится в горизонтальную версию.</p>
+<p><img loading="lazy" src="/css1.jpeg"></p>
+<p><a href="https://caniuse.com/css-container-queries">🔗 Версии браузеров, поддерживающих Container Queries</a></p>
+<h2 id="has"><code>:has</code><a hidden class="anchor" aria-hidden="true" href="#has">#</a></h2>
+<p><strong>Проблема:</strong></p>
+<p>Для понимания <code>:has</code> важно помнить, что CSS применяет стили каскадом, который идет слева направо. Последний элемент в объявлении стилизуется.</p>
+<p>Например, по локатору <code>main article strong { ... }</code> будут стилизованы только элементы <code>strong</code>.</p>
+<p>А что, если мы хотим стилизовать <code>main</code> при условии, что <code>strong</code> существует в HTML?</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">main</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#f92672">article</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">p</span>&gt;Some text&lt;/<span style="color:#f92672">p</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">strong</span>&gt;My strong text&lt;/<span style="color:#f92672">strong</span>&gt;
+</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">p</span>&gt;Some text&lt;/<span style="color:#f92672">p</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;/<span style="color:#f92672">article</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">main</span>&gt;
+</span></span></code></pre></div><p>Для этого используется <code>:has</code>, который проверит наличие элемента:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#f92672">main</span>:<span style="color:#a6e22e">has</span><span style="color:#f92672">(</span><span style="color:#f92672">strong</span><span style="color:#f92672">)</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">/* change main style */</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Также можно имитировать логические операторы, такие как <code>&amp;&amp;</code> и <code>||</code>, для проверки нескольких условий.</p>
+<p>Например, если в <code>main</code> есть <code>p</code> <strong>и</strong> есть <code>strong</code> (<code>&amp;&amp;</code>):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#f92672">main</span>:<span style="color:#a6e22e">has</span><span style="color:#f92672">(</span><span style="color:#f92672">p</span><span style="color:#f92672">)</span>:<span style="color:#a6e22e">has</span><span style="color:#f92672">(</span><span style="color:#f92672">strong</span><span style="color:#f92672">)</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">red</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Если <code>main</code> имеет <code>p</code> <strong>или</strong> имеет <code>strong</code> (<code>||</code>):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#f92672">main</span>:<span style="color:#a6e22e">has</span><span style="color:#f92672">(</span><span style="color:#f92672">p</span><span style="color:#f92672">,</span> <span style="color:#f92672">strong</span><span style="color:#f92672">)</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">red</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Но это ещё не всё: <code>:has</code> в сочетании с селекторами CSS, такими как <code>+</code>, <code>~</code>, <code>&gt;</code>, или другими псевдоселекторами, такими как <code>:nth-child()</code> или <code>:not()</code>, открывает новые возможности.</p>
+<p>Пример отрицательной проверки:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#f92672">main</span>:<span style="color:#a6e22e">not</span><span style="color:#f92672">(</span>:<span style="color:#a6e22e">has</span><span style="color:#f92672">(</span><span style="color:#f92672">strong</span><span style="color:#f92672">))</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">/* change main style */</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><a href="https://caniuse.com/css-has">🔗 Версии браузеров, поддерживающих функцию <code>:has()</code></a></p>
+<h2 id="is-и-where"><code>:is()</code> и <code>:where()</code><a hidden class="anchor" aria-hidden="true" href="#is-и-where">#</a></h2>
+<p><strong>Проблема:</strong></p>
+<p>Когда нам требуется объединить несколько селекторов в одно правило, приходится писать длинные локаторы.</p>
+<p>Для упрощения кода есть два псевдокласса: <code>:is()</code> и <code>:where()</code>. Рассмотрим примеры:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#75715e">/* Без :is() */</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">header</span> <span style="color:#f92672">h1</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">main</span> <span style="color:#f92672">h1</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">footer</span> <span style="color:#f92672">h1</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">red</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">/* С :is() */</span>
+</span></span><span style="display:flex;"><span>:<span style="color:#a6e22e">is</span><span style="color:#f92672">(</span><span style="color:#f92672">header</span><span style="color:#f92672">,</span> <span style="color:#f92672">main</span><span style="color:#f92672">,</span> <span style="color:#f92672">footer</span><span style="color:#f92672">)</span> <span style="color:#f92672">h1</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">red</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#75715e">/* Без :where() */</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">nav</span> <span style="color:#f92672">a</span>:<span style="color:#a6e22e">hover</span><span style="color:#f92672">,</span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">sidebar</span> <span style="color:#f92672">a</span>:<span style="color:#a6e22e">hover</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">blue</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">/* С :where() */</span>
+</span></span><span style="display:flex;"><span>:<span style="color:#a6e22e">where</span><span style="color:#f92672">(</span><span style="color:#f92672">nav</span><span style="color:#f92672">,</span> .<span style="color:#a6e22e">sidebar</span><span style="color:#f92672">)</span> <span style="color:#f92672">a</span>:<span style="color:#a6e22e">hover</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">color</span>: <span style="color:#66d9ef">blue</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><ul>
+<li><code>:is()</code> — группирует селекторы <strong>без потери специфичности</strong>.</li>
+<li><code>:where()</code> — так же группирует селекторы, но <strong>позволяет легко их переписать</strong>.</li>
+</ul>
+<p><strong>Специфичность:</strong></p>
+<ul>
+<li><code>:is()</code> — равна специфичности самого конкретного селектора в списке. Например, <code>:is(.class, #id)</code> будет иметь специфичность как <code>#id</code>.</li>
+<li><code>:where()</code> — всегда имеет <strong>нулевую специфичность</strong>.</li>
+</ul>
+<p><a href="https://caniuse.com/css-matches-pseudo">🔗 Версии браузеров, поддерживающих <code>:is()</code></a><br>
+<a href="https://caniuse.com/mdn-css_selectors_where">🔗 Версии браузеров, поддерживающих <code>:where()</code></a></p>
+<h2 id="css-comparison-functions">CSS Comparison Functions<a hidden class="anchor" aria-hidden="true" href="#css-comparison-functions">#</a></h2>
+<p><strong>Проблема:</strong></p>
+<p>Нам нужен размер шрифта <code>16px</code> на мобильных и <code>24px</code> на десктопе. А между ними — 10 медиа-запросов, чтобы плавно увеличивать. И так для каждого свойства: отступы, гриды, паддинги во флексах.</p>
+<p>Для решения этой проблемы появились CSS Comparison Functions: <code>min()</code>, <code>max()</code>, <code>clamp()</code>.</p>
+<p>Они автоматически рассчитывают промежуточные значения без кучи медиа-запросов:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span>.<span style="color:#a6e22e">title</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">/* От 16px (на экранах ≤ 320px) до 24px (на экранах ≥ 1200px) */</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">font-size</span>: <span style="color:#a6e22e">clamp</span>(<span style="color:#ae81ff">16</span><span style="color:#66d9ef">px</span>, <span style="color:#ae81ff">4</span><span style="color:#66d9ef">vw</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">0.5</span><span style="color:#66d9ef">rem</span>, <span style="color:#ae81ff">24</span><span style="color:#66d9ef">px</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p><strong>Как это работает:</strong></p>
+<ul>
+<li><code>clamp(min, ideal, max)</code> — подбирает значение между <code>min</code> и <code>max</code>, пропорционально изменяя <code>ideal</code> (например, <code>4vw + 0.5rem</code>).</li>
+<li><code>min()</code> и <code>max()</code> — выбирают минимальное/максимальное значение из списка.</li>
+</ul>
+<p>Если вам интересно подробнее посмотреть, как это работает, посетите сайт <a href="https://utopia.fyi/">Utopia</a>, на котором есть простые в использовании инструменты для создания функций сравнения. Вы можете напрямую ввести значения, заданные дизайнером, и получить <code>clamp()</code>-код в виде CSS-переменных.</p>
+<p><a href="https://caniuse.com/css-math-functions">🔗 Версии браузеров, поддерживающих CSS Comparison Functions</a></p>
+<h2 id="logical-properties">Logical Properties<a hidden class="anchor" aria-hidden="true" href="#logical-properties">#</a></h2>
+<p><strong>Проблема:</strong></p>
+<p>Многие CSS-свойства используют физические направления для установки значений: <code>margin-top</code>, <code>padding-right</code>, <code>border-left</code>.</p>
+<p>Эти свойства не учитывают переключение направления чтения с помощью свойств <a href="https://developer.mozilla.org/ru/docs/Web/CSS/direction"><code>direction</code></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-orientation"><code>text-orientation</code></a>, <a href="https://developer.mozilla.org/ru/docs/Web/CSS/writing-mode"><code>writing-mode</code></a>, что используется в некоторых языках, например, арабском, иврите и т.д.</p>
+<p>Например, отступ, расположенный слева от текста, останется слева, даже если направление чтения текста будет изменено. Логические свойства устанавливают значения по осям X (<code>inline</code>) и Y (<code>block</code>), что позволяет избежать этой проблемы.</p>
+<p><img loading="lazy" src="/css2.jpeg"></p>
+<p><strong>Наиболее распространенные замены:</strong></p>
+<table>
+  <thead>
+      <tr>
+          <th>Физическое свойство</th>
+          <th>Логический аналог</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>height</code> / <code>width</code></td>
+          <td><code>block-size</code> / <code>inline-size</code></td>
+      </tr>
+      <tr>
+          <td><code>max-width</code> / <code>min-width</code></td>
+          <td><code>max-inline-size</code> / <code>min-inline-size</code></td>
+      </tr>
+      <tr>
+          <td><code>max-height</code> / <code>min-height</code></td>
+          <td><code>max-block-size</code> / <code>min-block-size</code></td>
+      </tr>
+      <tr>
+          <td><code>margin-left</code> / <code>margin-right</code></td>
+          <td><code>margin-inline-start</code> / <code>margin-inline-end</code></td>
+      </tr>
+      <tr>
+          <td><code>padding-top</code> / <code>padding-bottom</code></td>
+          <td><code>padding-block-start</code> / <code>padding-block-end</code></td>
+      </tr>
+      <tr>
+          <td><code>top</code> / <code>bottom</code></td>
+          <td><code>inset-block-start</code> / <code>inset-block-end</code></td>
+      </tr>
+      <tr>
+          <td><code>left</code> / <code>right</code></td>
+          <td><code>inset-inline-start</code> / <code>inset-inline-end</code></td>
+      </tr>
+  </tbody>
+</table>
+<p><a href="https://caniuse.com/css-logical-props">🔗 Версии браузеров, поддерживающих Logical Properties</a></p>
+<h2 id="subgrid">Subgrid<a hidden class="anchor" aria-hidden="true" href="#subgrid">#</a></h2>
+<p><strong>Проблема:</strong></p>
+<p>Subgrid в CSS решает проблему выравнивания вложенных сеток. Допустим, у нас есть карточка товара, которая должна растягиваться на <strong>3 колонки</strong> основной сетки. Внутри неё есть изображение, заголовок, описание и цена. Без Subgrid их пришлось бы выравнивать вручную, и при изменении основной сетки всё «поехало» бы.</p>
+<p><img loading="lazy" src="/css3.jpeg"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#f92672">body</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">display</span>: <span style="color:#66d9ef">grid</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">place-items</span>: <span style="color:#66d9ef">center</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">min-height</span>: <span style="color:#ae81ff">100</span><span style="color:#66d9ef">vh</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">grid-container</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">display</span>: <span style="color:#66d9ef">grid</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">grid-template-columns</span>: <span style="color:#a6e22e">repeat</span>(<span style="color:#66d9ef">auto</span><span style="color:#f92672">-</span>fit, <span style="color:#a6e22e">minmax</span>(<span style="color:#ae81ff">250</span><span style="color:#66d9ef">px</span>, <span style="color:#ae81ff">1</span>fr));
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">gap</span>: <span style="color:#ae81ff">20</span><span style="color:#66d9ef">px</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>.<span style="color:#a6e22e">card</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">display</span>: <span style="color:#66d9ef">grid</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">grid-template-rows</span>: subgrid;
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">grid-row</span>: span <span style="color:#ae81ff">4</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>Subgrid избавляет от ручного пересчёта размеров и гарантирует, что вложенные элементы всегда синхронны с основной сеткой. Больше никаких кривых отступов!</p>
+<p><a href="https://caniuse.com/css-subgrid">🔗 Версии браузеров, поддерживающих Subgrid</a></p>
+<h2 id="маленькие-фичи-но-заметные">Маленькие фичи, но заметные<a hidden class="anchor" aria-hidden="true" href="#маленькие-фичи-но-заметные">#</a></h2>
+<ul>
+<li>
+<p><strong><a href="https://caniuse.com/flexbox-gap">Flexbox <code>gap</code></a></strong><br>
+<code>gap</code> упрощает создание промежутков между элементами. Работает так же, как в Grid, и теперь поддерживается во Flexbox.</p>
+</li>
+<li>
+<p><strong><a href="https://caniuse.com/viewport-unit-variants">Динамическая единица viewport height — <code>dvh</code></a></strong><br>
+Учитывает адресную строку и пользовательский интерфейс браузера, в отличие от <code>vh</code>, который этого не делал.</p>
+</li>
+<li>
+<p><strong><a href="https://caniuse.com/css-media-range-syntax">Media Queries Range Syntax</a></strong><br>
+Позволяет использовать операторы математического сравнения: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> в медиа-запросах.<br>
+Пример: <code>@media (width &lt;= 1140px) { ... }</code></p>
+</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://good-gis.github.io/">good-gis blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

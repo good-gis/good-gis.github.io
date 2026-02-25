@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>NgRX с нуля: Полное руководство по управлению состоянием в Angular | good-gis blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="NgRX с нуля: Полное руководство по управлению состоянием в Angular
+Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.
+Проблема
+
+Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.">
+<meta name="author" content="good-gis">
+<link rel="canonical" href="https://good-gis.github.io/posts/ngrx/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.da3211e5ef867bf2b75fd5a6515cfed7195c011e8ab735694e203810a827097b.css" integrity="sha256-2jIR5e&#43;Ge/K3X9WmUVz&#43;1xlcAR6KtzVpTiA4EKgnCXs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://good-gis.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://good-gis.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://good-gis.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://good-gis.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://good-gis.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://good-gis.github.io/posts/ngrx/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://good-gis.github.io/posts/ngrx/">
+  <meta property="og:site_name" content="good-gis blog">
+  <meta property="og:title" content="NgRX с нуля: Полное руководство по управлению состоянием в Angular">
+  <meta property="og:description" content="NgRX с нуля: Полное руководство по управлению состоянием в Angular Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.
+Проблема Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2024-09-25T13:24:38+03:00">
+    <meta property="article:modified_time" content="2024-09-25T13:24:38+03:00">
+    <meta property="og:image" content="https://good-gis.github.io/ngrx.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://good-gis.github.io/ngrx.png">
+<meta name="twitter:title" content="NgRX с нуля: Полное руководство по управлению состоянием в Angular">
+<meta name="twitter:description" content="NgRX с нуля: Полное руководство по управлению состоянием в Angular
+Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.
+Проблема
+
+Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://good-gis.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "NgRX с нуля: Полное руководство по управлению состоянием в Angular",
+      "item": "https://good-gis.github.io/posts/ngrx/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "NgRX с нуля: Полное руководство по управлению состоянием в Angular",
+  "name": "NgRX с нуля: Полное руководство по управлению состоянием в Angular",
+  "description": "NgRX с нуля: Полное руководство по управлению состоянием в Angular Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.\nПроблема Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "NgRX с нуля: Полное руководство по управлению состоянием в Angular Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.\nПроблема Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.\nЧто такое State Manager? State Manager - это подход, позволяющий управлять состоянием приложения. В основе лежит объект состояния, называемый state, который находится в одном из многих сменяемых, но конечных состояний. Redux - это паттерн state manager, который используется для управления и обновления состояния приложения с помощью событий, называемых actions.\nОсновные идеи Redux:\nЕдиный источник данных - состояние приложения хранится в одном месте, что позволяет держать данные консистентными.\nДанные доступны только для чтения - состояние можно изменять только через события.\nПредсказуемые изменения состояния - изменения состояния происходят только через обработчики событий (reducers).\nState Manager NgRX NgRX - это библиотека для управления состоянием в Angular, построенная на базе Redux и использующая ReactiveX (RxJS). Она внедряется в Angular и предоставляет инструменты для создания и управления централизованным хранилищем данных.\nПопробуем посмотреть сразу на схему работы с NgRX, и начнем с понятного Component и Service (они выделены другим цветом на схеме, так как являются сущностями Angular)\nКомпонент может заинжектить сущность из NgRX и с помощью Selector получить данные из Store, а также вызвать Action, который может повлиять на Store.\nТо есть, по схеме ниже:\nРаньше компонент брал данные из сервисов, теперь он берет их из селекторов.\nРаньше компонент вызывал сервис, теперь сервис вызывается через эффекты.\nПо сути, с точки зрения Angular-приложения, ничего не изменилось. Компонент вызывает Action и получает данные из Selectors вместо работы с Services. Сервис по-прежнему обращается к Backend, но теперь взаимодействует с Effects вместо компонента.\nЧто представляет из себя Store? Давайте теперь посмотрим на схему со стороны самого State Manager NgRX, что он делает и что из себя представляет.\nState Manager - это единственный источник правды для всего приложения. Он предоставляет один большой объект, который хранит все данные для приложения, но при этом некоторые данные могут храниться и вне его. Стоит запомнить, если данные должны использоваться в нескольких компонентах или вообще используются по всему приложению, мы их кладем в Store, это просто удобно.\nНапример, у нас к Store через Selectors подключено 20 компонентов, как только данные в Store обновятся, то тут же 20 компонентов обновят эти данные. Все данные реактивны.\nРезюмируем: это просто большой объект с данными, где каждый ключ представляет собой NgRX Feature.\nЧто такое NgRX Feature? Это конечная смысловая единица функционала для пользователя, например: Корзина, Каталог товаров, Личный кабинет, Авторизация. В NgRX Store фича — это функционал, принято, чтобы глобальный объект Store содержал ключи в виде фич, например Articles.\n1 проект - это 1 Store.\nКак данные в Store меняются? Данные в Store изменяются только иммутабельно. Это значит, что Store не может изменить какое-то поле в себе, он может только полностью перезаписаться. То есть, если у нас есть Store с 50 полями, и мы хотим изменить его, мы можем только полностью удалить объект и создать новый с нужным изменением.\nStore не изменяется никогда. Он может только пересоздаться.\nКаким образом можно изменить данные в Store? Action. Изменение в Store начинается с Component, который вызовет специальную сущность NgRX Action. Action - это событие, например, загрузка товаров, загрузка корзины, успешная загрузка корзины, авторизация пользователя. Есть ли случаи, когда Action можно вызвать не из компонента? (По схеме видно, что Action могут возвращаться из Effects, но это уже другая ситуация).\nНапример:\nВызываем Action Load Users из Component.\nВся остальная логика происходит внутри NgRX.\nТаким образом, компоненты вообще не в курсе, что происходит дальше в приложении. Это преимущество, так как происходит разделение логики и представления.\nПосмотрим пример файла с Actions.\nimport { createAction, props } from '@ngrx/store'; import { User } from '../models/user.model'; export const loadUsers = createAction( '[Users] Load Users' ); export const loadUsersSuccess = createAction( '[Users] Load Users Success', props\u003c{ users: User[] }\u003e() ); export const loadUsersFailure = createAction( '[Users] Load Users Failure', props\u003c{ error: string }\u003e() ); export const addUser = createAction( '[Users] Add User', props\u003c{ user: User }\u003e() ); export const deleteUser = createAction( '[Users] Delete User', props\u003c{ userId: number }\u003e() ); export const updateUser = createAction( '[Users] Update User', props\u003c{ userId: number, updatedUser: User }\u003e() ); Вот эти идентификаторы Action - ‘[Users] Update User’, ‘[Users] Load Users’ и т.д. должны быть уникальны. Если пересекутся, будет баг, и вместо одного Action может быть вызван другой. В идентификаторе пишется понятный текст, чтобы проще было дебажить с помощью расширения в Chrome Redux DevTools.\nAction создаем с помощью createAction(), где первый аргумент - это идентификатор Action (ниже из чего он состоит):\n[Users] - домен, где произошло событие (Action).\nUpdate User - наименование Action.\nВторой аргумент функции createAction() - это параметры, с которыми можно вызвать Action (что-то передать из компонента) props\u003c{ userId: number, updatedUser: User }\u003e(). Например, для Action удаления товара из корзины в качестве аргумента мы передаем id позиции в корзине.\nActions может быть много.\nAction нужно использовать в коде один раз, это облегчает отладку проблем с помощью Redux DevTools.\nКак вызывается Action в компоненте?\n@Component({ selector: 'app-user-list', templateUrl: './user-list.component.html', styleUrls: ['./user-list.component.css'] }) export class UserListComponent { constructor(private readonly store: Store) {} addUser(newUser: User) { this.store.dispatch(addUser({ user: newUser })); } } Reducer - что это такое? Как Reducer обновляет State? Reducer срабатывает только тогда, когда вызывается Action. Reducer содержит код, который выполняется при вызове Action. Сам по себе Store не знает, как обновляться; это происходит в Reducer. Задача Reducer — изменять Store в ответ на Action.\nReducers может быть много. Количество Reducers соответствует количеству фич.\nimport { createReducer, on } from '@ngrx/store'; import { User } from '../models/user.model'; import * as UsersActions from './users.actions'; // Определение начального состояния export interface UsersState { users: User[]; loading: boolean; error: string | null; } export const initialState: UsersState = { users: [], loading: false, error: null, }; // Создание Reducer с использованием createReducer export const usersReducer = createReducer( initialState, // Обработка действия для загрузки пользователей on(UsersActions.loadUsers, state =\u003e ({ ...state, loading: true, error: null, })), // Обработка действия при успешной загрузке пользователей on(UsersActions.loadUsersSuccess, (state, { users }) =\u003e ({ ...state, users, loading: false, error: null, })), // Обработка действия при неудачной загрузке пользователей on(UsersActions.loadUsersFailure, (state, { error }) =\u003e ({ ...state, loading: false, error, })), // Обработка действия для добавления пользователя on(UsersActions.addUser, (state, { user }) =\u003e ({ ...state, users: [...state.users, user], })), ); initialState - начальное значение, которое будет у фичи (это значение будет храниться в объекте State по ключу фичи).\non() функция - может быть сколько угодно, на каждый Action:\nпараметр - какой action,\nфункция, перезаписывающая State.\n(state, { user }) =\u003e ({ ...state, users: [...state.users, user], }) // 1 аргумент - текущий State // 2 аргумент actionPayload объект с новым юзером, что передался нам из Action // функция возвращает новый объект State, где поле users будет включать нового юзера on(UsersActions.addUser, (state, { user }) =\u003e ({ ...state, users: [...state.users, user], })), Расшифруем on функцию редьюсера: на Action UsersActions.addUser оставь текущие значения в объекте state, только обнови поле users - добавь туда нового user (который был передан из action).\nКак данные из Store берутся? Selectors. Store может быть огромным объектом на тысячи полей, и как нам взять именно нужные поля? Для этого в NgRX специально придуманы и постоянно используются Selectors. Их можно создать сколько угодно.\nimport { createFeatureSelector, createSelector } from '@ngrx/store'; import { UsersState } from './users.reducer'; import { User } from '../models/user.model'; // Создаем селектор для feature state 'users' export const selectUsersState = createFeatureSelector\u003cUsersState\u003e('users'); // Селектор для получения всех пользователей export const selectAllUsers = createSelector( selectUsersState, (state: UsersState) =\u003e state.users ); // Селектор для получения состояния загрузки export const selectUsersLoading = createSelector( selectUsersState, (state: UsersState) =\u003e state.loading ); // Селектор для получения состояния ошибки export const selectUsersError = createSelector( selectUsersState, (state: UsersState) =\u003e state.error ); // Селектор для получения пользователя по ID export const selectUserById = (userId: number) =\u003e createSelector( selectAllUsers, (users: User[]) =\u003e users.find(user =\u003e user.id === userId) ); Селектор - это результат выполнения функции createSelector, в который мы передаем какие-то данные, чтобы получить нужные данные в компоненте из State.\nКак правило, все файлы селекторов начинаются с того, что мы создаем базовый фича селектор.\nexport const selectUsersState = createFeatureSelector\u003cUsersState\u003e('users'); Затем мы уже создаем более мелкие селекторы, которые достают конкретные поля из объекта State.\nСелекторы вкладываются в друг друга, это нужно для комбинирования данных, максимальное число вложений до 8.\nexport const selectUsersLoading = createSelector( selectUsersState, selectUsersState2, selectUsersState3, (state: UsersState, state2: UsersState, state3: UsersState) =\u003e state.loading ); Значения из селекторов передаются в том же порядке в callback функцию. Селекторы меморизированы, это значит, что если значение селектора было вычислено, оно сохраняется, и в следующий раз, если потребуется получить значение селектора, оно вернет его из кэша.\nКак использовать селекторы? @Component({ selector: 'app-user-list', templateUrl: './user-list.component.html', styleUrls: ['./user-list.component.css'] }) export class UserListComponent implements OnInit { users$: Observable\u003cUser[]\u003e = this.store.select(selectAllUsers); user$: Observable\u003cUser | undefined\u003e = this.store.select(selectUserById(1)); constructor(private store: Store\u003cAppState\u003e) {} } Если хотим не только данные поменять, а еще запрос на backend сделать? Effects. Что делать, если нам нужно на вызов Action делать запрос на Backend? В NGRX эту проблему решают Effects. Так назвали потому-что в программировании есть чистые функции, те которые просто возвращают значения, не ходят на backend, не меняют значения переменных во вне, т.е. без side effect. Если функция делает запрос на Backend значит она с Side Effect, от сюда и сделали такое наименование. Effects - это с помощью чего мы делаем запросы на Backend. Например, мы вызвали Action, но мы хотим не просто Store обновить, но и сделать запрос на Backend. Effects - это результат вызова функции createEffect(). Effect вызывается на Action и возвращает другой Action.\nНапример:\n1. Мы вызвали Action Load Users\n2. Effect увидел что Action Load Users вызван\n3. В ответ на это Effect делает запрос на backend, получает данные\n4. Вызывает другой Action Load Users Success\nimport { UsersActions } from '@app/store/actions'; import { ofType, Actions, createEffect } from '@ngrx/effects'; import { ApiService } from '@app/services/api.service'; import { catchError, map, switchMap } from 'rxjs/operators'; import { of } from 'rxjs'; //... export const deleteUser: FunctionalEffect\u003cfunction() =\u003e (Actions) =\u003e void\u003e = createEffect( () =\u003e { const actions$: Actions\u003cany\u003e = inject(Actions); const apiService: ApiService = inject(ApiService); return actions$.pipe( ofType(UsersActions.deleteUser), switchMap( (project: { id: number }) =\u003e apiService.delete\u003cvoid\u003e(`/users/${project.id}`).pipe( map((props: { id: number }) =\u003e UsersActions.deleteUserSuccess({ props: { id: project.id } })), catchError((error: any) =\u003e { console.error('Error', error); return of(UsersActions.deleteUserFailed({ props: { error } })); }) ) ) ) }, { functional: true } ); Разберем простой Effects выше, он описан функцией, о чем мы сообщаем в 2 параметре { functional: true }. 1 параметр это callback, в котором мы подписались на поток Actions, отфильтровали с помощью ofType нужный нам Action и далее выполнили запрос на backend, если запрос успешен возвращаем в поток Action deleteUserSuccess, иначе Action deleteUserFailed.\nРезюмируем Весь flow работы NgRX: Эффекты реагируют на вызов Action, затем делают запрос к сервисам, сервисы идут на backend, данные с бэка приходят в сервис, сервис отдает данные в Effect, эффект вызывает Action, потом этот Action попадает в Reducer и Reducer обновляет Store, затем из Store с помощью селектора данные приходят в компонент.\nЕсть глобальное состояние, которым мы пользуемся, оно единственный источник правды для приложения. Мы можем его считывать, изменять и иногда нам требуется сделать поход на backend. NgRX предоставляет все инструменты для этого:\nSelectors - чтобы данные считывать. Actions - чтобы данные изменять. Effects - чтобы делать запросы на backend.\n",
+  "wordCount" : "1948",
+  "inLanguage": "en",
+  "image":"https://good-gis.github.io/ngrx.png","datePublished": "2024-09-25T13:24:38+03:00",
+  "dateModified": "2024-09-25T13:24:38+03:00",
+  "author":{
+    "@type": "Person",
+    "name": "good-gis"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://good-gis.github.io/posts/ngrx/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "good-gis blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://good-gis.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://good-gis.github.io/" accesskey="h" title="good-gis blog (Alt + H)">good-gis blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      NgRX с нуля: Полное руководство по управлению состоянием в Angular
+    </h1>
+    <div class="post-meta"><span title='2024-09-25 13:24:38 +0300 MSK'>September 25, 2024</span>&nbsp;·&nbsp;<span>good-gis</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="https://good-gis.github.io/ngrx.png" alt="NgRX from 0">
+        
+</figure>
+  <div class="post-content"><h1 id="ngrx-с-нуля-полное-руководство-по-управлению-состоянием-в-angular">NgRX с нуля: Полное руководство по управлению состоянием в Angular<a hidden class="anchor" aria-hidden="true" href="#ngrx-с-нуля-полное-руководство-по-управлению-состоянием-в-angular">#</a></h1>
+<p>Сегодня мы рассмотрим одну из ключевых тем в разработке приложений на Angular — использование NgRX для управления состоянием. Мы погрузимся в архитектуру Redux, узнаем, что такое state manager, и как NgRX помогает в создании централизованного хранилища данных.</p>
+<h3 id="проблема">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема">#</a></h3>
+<p><img alt="Пример источников состояний" loading="lazy" src="/ngrx1.png"></p>
+<p>Если мы изучим любое приложение, мы увидим множество источников данных: Local Storage, Session Storage, данные на сервере, а также данные, хранящиеся напрямую в HTML. Управление этими данными сложно. Если каждый будет сохранять данные по-своему, со временем станет сложно разбираться в этом многообразии состояний. Также возникают вопросы о том, какие данные актуальны, если одна и та же информация хранится в нескольких местах. Необходимо определить источник истины в таких случаях. Это и есть основная проблема Frontend-приложений, которую решают State Managers.</p>
+<h3 id="что-такое-state-manager">Что такое State Manager?<a hidden class="anchor" aria-hidden="true" href="#что-такое-state-manager">#</a></h3>
+<p>State Manager - это подход, позволяющий управлять состоянием приложения. В основе лежит объект состояния, называемый state, который находится в одном из многих сменяемых, но конечных состояний. Redux - это паттерн state manager, который используется для управления и обновления состояния приложения с помощью событий, называемых actions.</p>
+<p><strong>Основные идеи Redux:</strong></p>
+<ol>
+<li>
+<p><strong>Единый источник данных</strong> - состояние приложения хранится в одном месте, что позволяет держать данные консистентными.</p>
+</li>
+<li>
+<p><strong>Данные доступны только для чтения</strong> - состояние можно изменять только через события.</p>
+</li>
+<li>
+<p><strong>Предсказуемые изменения состояния</strong> - изменения состояния происходят только через обработчики событий (reducers).</p>
+</li>
+</ol>
+<h3 id="state-manager-ngrx">State Manager NgRX<a hidden class="anchor" aria-hidden="true" href="#state-manager-ngrx">#</a></h3>
+<p>NgRX - это библиотека для управления состоянием в Angular, построенная на базе Redux и использующая ReactiveX (RxJS). Она внедряется в Angular и предоставляет инструменты для создания и управления централизованным хранилищем данных.</p>
+<p>Попробуем посмотреть сразу на схему работы с NgRX, и начнем с понятного Component и Service (они выделены другим цветом на схеме, так как являются сущностями Angular)</p>
+<p><img alt="State Manager NgRX" loading="lazy" src="/ngrx2.png"></p>
+<p>Компонент может заинжектить сущность из NgRX и с помощью Selector получить данные из Store, а также вызвать Action, который может повлиять на Store.</p>
+<p>То есть, по схеме ниже:</p>
+<ul>
+<li>
+<p>Раньше компонент брал данные из сервисов, теперь он берет их из селекторов.</p>
+</li>
+<li>
+<p>Раньше компонент вызывал сервис, теперь сервис вызывается через эффекты.</p>
+</li>
+</ul>
+<p>По сути, с точки зрения Angular-приложения, ничего не изменилось. Компонент вызывает Action и получает данные из Selectors вместо работы с Services. Сервис по-прежнему обращается к Backend, но теперь взаимодействует с Effects вместо компонента.</p>
+<h3 id="что-представляет-из-себя-store"><strong>Что представляет из себя Store?</strong><a hidden class="anchor" aria-hidden="true" href="#что-представляет-из-себя-store">#</a></h3>
+<p>Давайте теперь посмотрим на схему со стороны самого State Manager NgRX, что он делает и что из себя представляет.</p>
+<p>State Manager - это единственный источник правды для всего приложения. Он предоставляет один большой объект, который хранит все данные для приложения, но при этом некоторые данные могут храниться и вне его. Стоит запомнить, если данные должны использоваться в нескольких компонентах или вообще используются по всему приложению, мы их кладем в Store, это просто удобно.</p>
+<p>Например, у нас к Store через Selectors подключено 20 компонентов, как только данные в Store обновятся, то тут же 20 компонентов обновят эти данные. Все данные реактивны.</p>
+<p>Резюмируем: это просто большой объект с данными, где каждый ключ представляет собой NgRX Feature.</p>
+<h3 id="что-такое-ngrx-feature"><strong>Что такое NgRX Feature?</strong><a hidden class="anchor" aria-hidden="true" href="#что-такое-ngrx-feature">#</a></h3>
+<p>Это конечная смысловая единица функционала для пользователя, например: Корзина, Каталог товаров, Личный кабинет, Авторизация. В NgRX Store фича — это функционал, принято, чтобы глобальный объект Store содержал ключи в виде фич, например Articles.</p>
+<blockquote>
+<p>1 проект - это 1 Store.</p>
+</blockquote>
+<h2 id="как-данные-в-store-меняются"><strong>Как данные в Store меняются?</strong><a hidden class="anchor" aria-hidden="true" href="#как-данные-в-store-меняются">#</a></h2>
+<p>Данные в Store изменяются только иммутабельно. Это значит, что Store не может изменить какое-то поле в себе, он может только полностью перезаписаться. То есть, если у нас есть Store с 50 полями, и мы хотим изменить его, мы можем только полностью удалить объект и создать новый с нужным изменением.</p>
+<p>Store не изменяется никогда. Он может только пересоздаться.</p>
+<h3 id="каким-образом-можно-изменить-данные-в-store-action"><strong>Каким образом можно изменить данные в Store? Action.</strong><a hidden class="anchor" aria-hidden="true" href="#каким-образом-можно-изменить-данные-в-store-action">#</a></h3>
+<p>Изменение в Store начинается с Component, который вызовет специальную сущность NgRX Action. Action - это событие, например, загрузка товаров, загрузка корзины, успешная загрузка корзины, авторизация пользователя. Есть ли случаи, когда Action можно вызвать не из компонента? (По схеме видно, что Action могут возвращаться из Effects, но это уже другая ситуация).</p>
+<p>Например:</p>
+<ol>
+<li>
+<p>Вызываем Action Load Users из Component.</p>
+</li>
+<li>
+<p>Вся остальная логика происходит внутри NgRX.</p>
+</li>
+</ol>
+<p>Таким образом, компоненты вообще не в курсе, что происходит дальше в приложении. Это преимущество, так как происходит разделение логики и представления.</p>
+<p>Посмотрим пример файла с Actions.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">createAction</span>, <span style="color:#a6e22e">props</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@ngrx/store&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">User</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;../models/user.model&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">loadUsers</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Load Users&#39;</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">loadUsersSuccess</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Load Users Success&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">props</span><span style="color:#f92672">&lt;</span>{ <span style="color:#a6e22e">users</span>: <span style="color:#66d9ef">User</span>[] }<span style="color:#f92672">&gt;</span>()
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">loadUsersFailure</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Load Users Failure&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">props</span><span style="color:#f92672">&lt;</span>{ <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">string</span> }<span style="color:#f92672">&gt;</span>()
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">addUser</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Add User&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">props</span><span style="color:#f92672">&lt;</span>{ <span style="color:#a6e22e">user</span>: <span style="color:#66d9ef">User</span> }<span style="color:#f92672">&gt;</span>()
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">deleteUser</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Delete User&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">props</span><span style="color:#f92672">&lt;</span>{ <span style="color:#a6e22e">userId</span>: <span style="color:#66d9ef">number</span> }<span style="color:#f92672">&gt;</span>()
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">updateUser</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createAction</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#39;[Users] Update User&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">props</span><span style="color:#f92672">&lt;</span>{ <span style="color:#a6e22e">userId</span>: <span style="color:#66d9ef">number</span>, <span style="color:#a6e22e">updatedUser</span>: <span style="color:#66d9ef">User</span> }<span style="color:#f92672">&gt;</span>()
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>Вот эти идентификаторы Action - &lsquo;[Users] Update User&rsquo;, &lsquo;[Users] Load Users&rsquo; и т.д. должны быть уникальны. Если пересекутся, будет баг, и вместо одного Action может быть вызван другой. В идентификаторе пишется понятный текст, чтобы проще было дебажить с помощью расширения в Chrome Redux DevTools.</p>
+<p>Action создаем с помощью createAction(), где первый аргумент - это идентификатор Action (ниже из чего он состоит):</p>
+<ol>
+<li>
+<p><code>[Users]</code> - домен, где произошло событие (Action).</p>
+</li>
+<li>
+<p><code>Update User</code> - наименование Action.</p>
+</li>
+</ol>
+<p>Второй аргумент функции createAction() - это параметры, с которыми можно вызвать Action (что-то передать из компонента) <code>props&lt;{ userId: number, updatedUser: User }&gt;()</code>. Например, для Action удаления товара из корзины в качестве аргумента мы передаем id позиции в корзине.</p>
+<p>Actions может быть много.</p>
+<p>Action нужно использовать в коде один раз, это облегчает отладку проблем с помощью Redux DevTools.</p>
+<p><strong>Как вызывается Action в компоненте?</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">@Component</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selector</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;app-user-list&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">templateUrl</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;./user-list.component.html&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">styleUrls</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#39;./user-list.component.css&#39;</span>]
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UserListComponent</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">constructor</span>(<span style="color:#66d9ef">private</span> <span style="color:#66d9ef">readonly</span> <span style="color:#a6e22e">store</span>: <span style="color:#66d9ef">Store</span>) {}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">addUser</span>(<span style="color:#a6e22e">newUser</span>: <span style="color:#66d9ef">User</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">store</span>.<span style="color:#a6e22e">dispatch</span>(<span style="color:#a6e22e">addUser</span>({ <span style="color:#a6e22e">user</span>: <span style="color:#66d9ef">newUser</span> }));
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="reducer---что-это-такое-как-reducer-обновляет-state"><strong>Reducer - что это такое? Как Reducer обновляет State?</strong><a hidden class="anchor" aria-hidden="true" href="#reducer---что-это-такое-как-reducer-обновляет-state">#</a></h2>
+<p>Reducer срабатывает только тогда, когда вызывается Action. Reducer содержит код, который выполняется при вызове Action. Сам по себе Store не знает, как обновляться; это происходит в Reducer. Задача Reducer — изменять Store в ответ на Action.</p>
+<p>Reducers может быть много. Количество Reducers соответствует количеству фич.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">createReducer</span>, <span style="color:#a6e22e">on</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@ngrx/store&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">User</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;../models/user.model&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">as</span> <span style="color:#a6e22e">UsersActions</span> <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;./users.actions&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Определение начального состояния
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">interface</span> <span style="color:#a6e22e">UsersState</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">users</span>: <span style="color:#66d9ef">User</span>[];
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">loading</span>: <span style="color:#66d9ef">boolean</span>;
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">string</span> <span style="color:#f92672">|</span> <span style="color:#66d9ef">null</span>;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">initialState</span>: <span style="color:#66d9ef">UsersState</span> <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">users</span><span style="color:#f92672">:</span> [],
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">loading</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>};
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Создание Reducer с использованием createReducer
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">usersReducer</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createReducer</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">initialState</span>,
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Обработка действия для загрузки пользователей
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">on</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">loadUsers</span>, <span style="color:#a6e22e">state</span> <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">loading</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  })),
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Обработка действия при успешной загрузке пользователей
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">on</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">loadUsersSuccess</span>, (<span style="color:#a6e22e">state</span>, { <span style="color:#a6e22e">users</span> }) <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">users</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">loading</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">null</span>,
+</span></span><span style="display:flex;"><span>  })),
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Обработка действия при неудачной загрузке пользователей
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">on</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">loadUsersFailure</span>, (<span style="color:#a6e22e">state</span>, { <span style="color:#a6e22e">error</span> }) <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">loading</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">error</span>,
+</span></span><span style="display:flex;"><span>  })),
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// Обработка действия для добавления пользователя
+</span></span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">on</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">addUser</span>, (<span style="color:#a6e22e">state</span>, { <span style="color:#a6e22e">user</span> }) <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">users</span><span style="color:#f92672">:</span> [...<span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">users</span>, <span style="color:#a6e22e">user</span>],
+</span></span><span style="display:flex;"><span>  })),
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>initialState - начальное значение, которое будет у фичи (это значение будет храниться в объекте State по ключу фичи).</p>
+<p>on() функция - может быть сколько угодно, на каждый Action:</p>
+<ol>
+<li>
+<p>параметр - какой action,</p>
+</li>
+<li>
+<p>функция, перезаписывающая State.</p>
+</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span>(<span style="color:#a6e22e">state</span>, { <span style="color:#a6e22e">user</span> }) <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">users</span><span style="color:#f92672">:</span> [...<span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">users</span>, <span style="color:#a6e22e">user</span>],
+</span></span><span style="display:flex;"><span>  })
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 1 аргумент - текущий State
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// 2 аргумент actionPayload объект с новым юзером, что передался нам из Action
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// функция возвращает новый объект State, где поле users будет включать нового юзера
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#a6e22e">on</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">addUser</span>, (<span style="color:#a6e22e">state</span>, { <span style="color:#a6e22e">user</span> }) <span style="color:#f92672">=&gt;</span> ({
+</span></span><span style="display:flex;"><span>    ...<span style="color:#a6e22e">state</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">users</span><span style="color:#f92672">:</span> [...<span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">users</span>, <span style="color:#a6e22e">user</span>],
+</span></span><span style="display:flex;"><span>  })),
+</span></span></code></pre></div><p>Расшифруем on функцию редьюсера: на Action UsersActions.addUser оставь текущие значения в объекте state, только обнови поле users - добавь туда нового user (который был передан из action).</p>
+<h2 id="как-данные-из-store-берутся-selectors"><strong>Как данные из Store берутся? Selectors.</strong><a hidden class="anchor" aria-hidden="true" href="#как-данные-из-store-берутся-selectors">#</a></h2>
+<p>Store может быть огромным объектом на тысячи полей, и как нам взять именно нужные поля? Для этого в NgRX специально придуманы и постоянно используются Selectors. Их можно создать сколько угодно.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">createFeatureSelector</span>, <span style="color:#a6e22e">createSelector</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@ngrx/store&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">UsersState</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;./users.reducer&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">User</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;../models/user.model&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Создаем селектор для feature state &#39;users&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUsersState</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createFeatureSelector</span>&lt;<span style="color:#f92672">UsersState</span>&gt;(<span style="color:#e6db74">&#39;users&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Селектор для получения всех пользователей
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectAllUsers</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createSelector</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState</span>,
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">state</span>: <span style="color:#66d9ef">UsersState</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">users</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Селектор для получения состояния загрузки
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUsersLoading</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createSelector</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState</span>,
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">state</span>: <span style="color:#66d9ef">UsersState</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">loading</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Селектор для получения состояния ошибки
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUsersError</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createSelector</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState</span>,
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">state</span>: <span style="color:#66d9ef">UsersState</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">error</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// Селектор для получения пользователя по ID
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUserById</span> <span style="color:#f92672">=</span> (<span style="color:#a6e22e">userId</span>: <span style="color:#66d9ef">number</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">createSelector</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectAllUsers</span>,
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">users</span>: <span style="color:#66d9ef">User</span>[]) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">users</span>.<span style="color:#a6e22e">find</span>(<span style="color:#a6e22e">user</span> <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">user</span>.<span style="color:#a6e22e">id</span> <span style="color:#f92672">===</span> <span style="color:#a6e22e">userId</span>)
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>Селектор - это результат выполнения функции createSelector, в который мы передаем какие-то данные, чтобы получить нужные данные в компоненте из State.</p>
+<p>Как правило, все файлы селекторов начинаются с того, что мы создаем базовый фича селектор.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUsersState</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createFeatureSelector</span>&lt;<span style="color:#f92672">UsersState</span>&gt;(<span style="color:#e6db74">&#39;users&#39;</span>);
+</span></span></code></pre></div><p>Затем мы уже создаем более мелкие селекторы, которые достают конкретные поля из объекта State.</p>
+<p>Селекторы вкладываются в друг друга, это нужно для комбинирования данных, максимальное число вложений до 8.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">selectUsersLoading</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createSelector</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState2</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selectUsersState3</span>,
+</span></span><span style="display:flex;"><span>  (<span style="color:#a6e22e">state</span>: <span style="color:#66d9ef">UsersState</span>, <span style="color:#a6e22e">state2</span>: <span style="color:#66d9ef">UsersState</span>, <span style="color:#a6e22e">state3</span>: <span style="color:#66d9ef">UsersState</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">state</span>.<span style="color:#a6e22e">loading</span>
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>Значения из селекторов передаются в том же порядке в callback функцию. Селекторы меморизированы, это значит, что если значение селектора было вычислено, оно сохраняется, и в следующий раз, если потребуется получить значение селектора, оно вернет его из кэша.</p>
+<h3 id="как-использовать-селекторы"><strong>Как использовать селекторы?</strong><a hidden class="anchor" aria-hidden="true" href="#как-использовать-селекторы">#</a></h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">@Component</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">selector</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;app-user-list&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">templateUrl</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#39;./user-list.component.html&#39;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">styleUrls</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#39;./user-list.component.css&#39;</span>]
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UserListComponent</span> <span style="color:#66d9ef">implements</span> <span style="color:#a6e22e">OnInit</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">users$</span>: <span style="color:#66d9ef">Observable</span>&lt;<span style="color:#f92672">User</span><span style="color:#960050;background-color:#1e0010">[]</span>&gt; <span style="color:#f92672">=</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">store</span>.<span style="color:#a6e22e">select</span>(<span style="color:#a6e22e">selectAllUsers</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">user$</span>: <span style="color:#66d9ef">Observable</span>&lt;<span style="color:#f92672">User</span> <span style="color:#960050;background-color:#1e0010">|</span> <span style="color:#a6e22e">undefined</span>&gt; <span style="color:#f92672">=</span> <span style="color:#66d9ef">this</span>.<span style="color:#a6e22e">store</span>.<span style="color:#a6e22e">select</span>(<span style="color:#a6e22e">selectUserById</span>(<span style="color:#ae81ff">1</span>));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">constructor</span>(<span style="color:#66d9ef">private</span> <span style="color:#a6e22e">store</span>: <span style="color:#66d9ef">Store</span>&lt;<span style="color:#f92672">AppState</span>&gt;) {}
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="если-хотим-не-только-данные-поменять-а-еще-запрос-на-backend-сделать-effects"><strong>Если хотим не только данные поменять, а еще запрос на backend сделать? Effects.</strong><a hidden class="anchor" aria-hidden="true" href="#если-хотим-не-только-данные-поменять-а-еще-запрос-на-backend-сделать-effects">#</a></h2>
+<p>Что делать, если нам нужно на вызов Action делать запрос на Backend? В NGRX эту проблему решают Effects. Так назвали потому-что в программировании есть чистые функции, те которые просто возвращают значения, не ходят на backend, не меняют значения переменных во вне, т.е. без side effect. Если функция делает запрос на Backend значит она с Side Effect, от сюда и сделали такое наименование. Effects - это с помощью чего мы делаем запросы на Backend. Например, мы вызвали Action, но мы хотим не просто Store обновить, но и сделать запрос на Backend. Effects - это результат вызова функции createEffect(). Effect вызывается на Action и возвращает другой Action.</p>
+<p>Например:</p>
+<p>1. Мы вызвали Action Load Users</p>
+<p>2. Effect увидел что Action Load Users вызван</p>
+<p>3. В ответ на это Effect делает запрос на backend, получает данные</p>
+<p>4. Вызывает другой Action Load Users Success</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">UsersActions</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@app/store/actions&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">ofType</span>, <span style="color:#a6e22e">Actions</span>, <span style="color:#a6e22e">createEffect</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@ngrx/effects&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">ApiService</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;@app/services/api.service&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">catchError</span>, <span style="color:#a6e22e">map</span>, <span style="color:#a6e22e">switchMap</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;rxjs/operators&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#66d9ef">of</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;rxjs&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//... 
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">export</span> <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">deleteUser</span>: <span style="color:#66d9ef">FunctionalEffect</span>&lt;<span style="color:#f92672">function</span><span style="color:#960050;background-color:#1e0010">()</span> <span style="color:#960050;background-color:#1e0010">=</span>&gt; (<span style="color:#a6e22e">Actions</span>) <span style="color:#f92672">=&gt;</span> <span style="color:#66d9ef">void</span><span style="color:#f92672">&gt;</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">createEffect</span>(
+</span></span><span style="display:flex;"><span>  () <span style="color:#f92672">=&gt;</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">actions$</span>: <span style="color:#66d9ef">Actions</span>&lt;<span style="color:#f92672">any</span>&gt; <span style="color:#f92672">=</span> <span style="color:#a6e22e">inject</span>(<span style="color:#a6e22e">Actions</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> <span style="color:#a6e22e">apiService</span>: <span style="color:#66d9ef">ApiService</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">inject</span>(<span style="color:#a6e22e">ApiService</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">actions$</span>.<span style="color:#a6e22e">pipe</span>(
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">ofType</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">deleteUser</span>),
+</span></span><span style="display:flex;"><span>      <span style="color:#a6e22e">switchMap</span>(
+</span></span><span style="display:flex;"><span>        (<span style="color:#a6e22e">project</span><span style="color:#f92672">:</span> { <span style="color:#a6e22e">id</span>: <span style="color:#66d9ef">number</span> }) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">apiService</span>.<span style="color:#66d9ef">delete</span>&lt;<span style="color:#f92672">void</span>&gt;(<span style="color:#e6db74">`/users/</span><span style="color:#e6db74">${</span><span style="color:#a6e22e">project</span>.<span style="color:#a6e22e">id</span><span style="color:#e6db74">}</span><span style="color:#e6db74">`</span>).<span style="color:#a6e22e">pipe</span>(
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">map</span>((<span style="color:#a6e22e">props</span><span style="color:#f92672">:</span> { <span style="color:#a6e22e">id</span>: <span style="color:#66d9ef">number</span> }) <span style="color:#f92672">=&gt;</span> <span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">deleteUserSuccess</span>({ <span style="color:#a6e22e">props</span><span style="color:#f92672">:</span> { <span style="color:#a6e22e">id</span>: <span style="color:#66d9ef">project.id</span> } })),
+</span></span><span style="display:flex;"><span>          <span style="color:#a6e22e">catchError</span>((<span style="color:#a6e22e">error</span>: <span style="color:#66d9ef">any</span>) <span style="color:#f92672">=&gt;</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">console</span>.<span style="color:#a6e22e">error</span>(<span style="color:#e6db74">&#39;Error&#39;</span>, <span style="color:#a6e22e">error</span>);
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">of</span>(<span style="color:#a6e22e">UsersActions</span>.<span style="color:#a6e22e">deleteUserFailed</span>({ <span style="color:#a6e22e">props</span><span style="color:#f92672">:</span> { <span style="color:#a6e22e">error</span> } }));
+</span></span><span style="display:flex;"><span>          })
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>      )
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  { <span style="color:#a6e22e">functional</span>: <span style="color:#66d9ef">true</span> }
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>Разберем простой Effects выше, он описан функцией, о чем мы сообщаем в 2 параметре { functional: true }. 1 параметр это callback, в котором мы подписались на поток Actions, отфильтровали с помощью ofType нужный нам Action и далее выполнили запрос на backend, если запрос успешен возвращаем в поток Action deleteUserSuccess, иначе Action deleteUserFailed.</p>
+<h2 id="резюмируем">Резюмируем<a hidden class="anchor" aria-hidden="true" href="#резюмируем">#</a></h2>
+<p>Весь flow работы NgRX: Эффекты реагируют на вызов Action, затем делают запрос к сервисам, сервисы идут на backend, данные с бэка приходят в сервис, сервис отдает данные в Effect, эффект вызывает Action, потом этот Action попадает в Reducer и Reducer обновляет Store, затем из Store с помощью селектора данные приходят в компонент.</p>
+<p>Есть глобальное состояние, которым мы пользуемся, оно единственный источник правды для приложения. Мы можем его считывать, изменять и иногда нам требуется сделать поход на backend. NgRX предоставляет все инструменты для этого:</p>
+<p>Selectors - чтобы данные считывать. Actions - чтобы данные изменять. Effects - чтобы делать запросы на backend.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://good-gis.github.io/">good-gis blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

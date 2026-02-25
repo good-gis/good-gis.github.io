@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Git Commands | good-gis blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Команды Git, которые стоит начать использовать уже сегодня
+В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:
+
+--word-diff для команды git diff
+Проблема
+Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой origin/master.
+Для этого можно использовать команду:
+git diff origin &lt;branch name&gt;
+Однако стандартный вывод команды git diff отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.">
+<meta name="author" content="good-gis">
+<link rel="canonical" href="https://good-gis.github.io/posts/git-commands/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.da3211e5ef867bf2b75fd5a6515cfed7195c011e8ab735694e203810a827097b.css" integrity="sha256-2jIR5e&#43;Ge/K3X9WmUVz&#43;1xlcAR6KtzVpTiA4EKgnCXs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://good-gis.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://good-gis.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://good-gis.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://good-gis.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://good-gis.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://good-gis.github.io/posts/git-commands/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://good-gis.github.io/posts/git-commands/">
+  <meta property="og:site_name" content="good-gis blog">
+  <meta property="og:title" content="Git Commands">
+  <meta property="og:description" content="Команды Git, которые стоит начать использовать уже сегодня В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:
+--word-diff для команды git diff Проблема Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой origin/master.
+Для этого можно использовать команду:
+git diff origin &lt;branch name&gt; Однако стандартный вывод команды git diff отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2025-02-25T16:53:37+03:00">
+    <meta property="article:modified_time" content="2025-02-25T16:53:37+03:00">
+    <meta property="og:image" content="https://good-gis.github.io/git-commands.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://good-gis.github.io/git-commands.png">
+<meta name="twitter:title" content="Git Commands">
+<meta name="twitter:description" content="Команды Git, которые стоит начать использовать уже сегодня
+В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:
+
+--word-diff для команды git diff
+Проблема
+Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой origin/master.
+Для этого можно использовать команду:
+git diff origin &lt;branch name&gt;
+Однако стандартный вывод команды git diff отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://good-gis.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Git Commands",
+      "item": "https://good-gis.github.io/posts/git-commands/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Git Commands",
+  "name": "Git Commands",
+  "description": "Команды Git, которые стоит начать использовать уже сегодня В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:\n--word-diff для команды git diff Проблема Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой origin/master.\nДля этого можно использовать команду:\ngit diff origin \u0026lt;branch name\u0026gt; Однако стандартный вывод команды git diff отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Команды Git, которые стоит начать использовать уже сегодня В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:\n--word-diff для команды git diff Проблема Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой origin/master.\nДля этого можно использовать команду:\ngit diff origin Однако стандартный вывод команды git diff отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.\nРешение Использование флага --word-diff с командой git diff позволяет увидеть различия на уровне слов, что делает просмотр изменений более наглядным и читаемым.\nПример использования:\ngit diff origin/main --word-diff git switch — безопасная смена веток Проблема Ранее для смены веток использовалась команда git checkout, которая выполняла множество функций: переключала ветки, восстанавливала файлы, создавала новые ветки. Это могло привести к путанице и ошибкам.\nРешение С появлением Git 2.23 задачи разделены. Команда git switch отвечает исключительно за работу с ветками:\n# Переключение на существующую ветку git switch feature-branch # Создание и переключение на новую ветку git switch -c new-branch Теперь можно безопасно переключаться между ветками без риска случайных изменений.\ngit restore — безопасное откатывание изменений Проблема До появления Git 2.23 для отмены изменений чаще всего использовали команду git reset. Однако она могла повлиять не только на рабочий каталог, но и на индекс, а в некоторых случаях даже изменить историю коммитов. Это создавало риски случайных ошибок.\nРешение С выходом Git 2.23 появилась команда git restore, которая делает процесс отката изменений проще и безопаснее.\n# Отменить изменения в рабочей директории git restore main.js # Убрать изменения из индекса git restore --staged main.js # Восстановить файл из предыдущего коммита git restore --source=HEAD~1 file.txt Команда позволяет работать только с файлами, не затрагивая управление ветками.\ngit maintenance — автоматическое обслуживание репозитория Проблема С течением времени большие репозитории могут начать работать медленнее. Ранее для поддержания производительности необходимо было вручную запускать такие команды, как git gc или git repack.\nРешение С выходом Git 2.29 появилась команда git maintenance, которая автоматизирует процессы обслуживания репозитория:\n# Включить автоматическое обслуживание git maintenance start # Выполнить обслуживание вручную git maintenance run Что она делает:\nСбор мусора: удаляет недоступные объекты, такие как удалённые коммиты. Упаковка: оптимизирует хранение данных, объединяя файлы пакетов. Обновление графа коммитов: ускоряет команды вроде git log и git blame. Более безопасный force push Проблема Использование команды git push с флагом --force (или -f) перезаписывает историю и может привести к потере чужих изменений.\nРешение Флаг --force-with-lease проверяет, были ли изменения на сервере с момента вашего последнего пуша, и предотвращает случайное перезаписывание чужих коммитов:\ngit push --force-with-lease Просмотр веток или логов с использованием git column Проблема Стандартный вывод git branch или git log в виде длинного списка неудобен для быстрого поиска информации.\nРешение Команда git column выводит информацию в виде столбцов, улучшая читаемость:\ngit branch | git column --mode=column --padding=2 Теперь информация о ветках отображается компактно и удобно для просмотра.\n",
+  "wordCount" : "473",
+  "inLanguage": "en",
+  "image":"https://good-gis.github.io/git-commands.png","datePublished": "2025-02-25T16:53:37+03:00",
+  "dateModified": "2025-02-25T16:53:37+03:00",
+  "author":{
+    "@type": "Person",
+    "name": "good-gis"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://good-gis.github.io/posts/git-commands/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "good-gis blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://good-gis.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://good-gis.github.io/" accesskey="h" title="good-gis blog (Alt + H)">good-gis blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Git Commands
+    </h1>
+    <div class="post-meta"><span title='2025-02-25 16:53:37 +0300 MSK'>February 25, 2025</span>&nbsp;·&nbsp;<span>good-gis</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+        <img loading="eager" src="https://good-gis.github.io/git-commands.png" alt="Git Commands">
+        
+</figure>
+  <div class="post-content"><h1 id="команды-git-которые-стоит-начать-использовать-уже-сегодня">Команды Git, которые стоит начать использовать уже сегодня<a hidden class="anchor" aria-hidden="true" href="#команды-git-которые-стоит-начать-использовать-уже-сегодня">#</a></h1>
+<p>В новых версиях Git появились команды, которые делают работу с Git более удобной и безопасной. Посмотрим наиболее полезные:</p>
+<hr>
+<h2 id="--word-diff-для-команды-git-diff"><code>--word-diff</code> для команды <code>git diff</code><a hidden class="anchor" aria-hidden="true" href="#--word-diff-для-команды-git-diff">#</a></h2>
+<h3 id="проблема">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема">#</a></h3>
+<p>Иногда необходимо увидеть различия между ветками, например, между вашей локальной веткой и веткой <code>origin/master</code>.<br>
+Для этого можно использовать команду:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git diff origin &lt;branch name&gt;
+</span></span></code></pre></div><p>Однако стандартный вывод команды <code>git diff</code> отображает изменения в виде блоков кода, что может быть трудно воспринимать, особенно при больших изменениях.</p>
+<h3 id="решение">Решение<a hidden class="anchor" aria-hidden="true" href="#решение">#</a></h3>
+<p>Использование флага <code>--word-diff</code> с командой <code>git diff</code> позволяет увидеть различия на уровне слов, что делает просмотр изменений более наглядным и читаемым.</p>
+<p>Пример использования:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LNYr9kRjv3Y?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git diff origin/main --word-diff
+</span></span></code></pre></div><hr>
+<h2 id="git-switch--безопасная-смена-веток"><code>git switch</code> — безопасная смена веток<a hidden class="anchor" aria-hidden="true" href="#git-switch--безопасная-смена-веток">#</a></h2>
+<h3 id="проблема-1">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема-1">#</a></h3>
+<p>Ранее для смены веток использовалась команда <code>git checkout</code>, которая выполняла множество функций: переключала ветки, восстанавливала файлы, создавала новые ветки. Это могло привести к путанице и ошибкам.</p>
+<h3 id="решение-1">Решение<a hidden class="anchor" aria-hidden="true" href="#решение-1">#</a></h3>
+<p>С появлением Git 2.23 задачи разделены. Команда <code>git switch</code> отвечает исключительно за работу с ветками:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Переключение на существующую ветку</span>
+</span></span><span style="display:flex;"><span>git switch feature-branch
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Создание и переключение на новую ветку</span>
+</span></span><span style="display:flex;"><span>git switch -c new-branch
+</span></span></code></pre></div><p>Теперь можно безопасно переключаться между ветками без риска случайных изменений.</p>
+<hr>
+<h2 id="git-restore--безопасное-откатывание-изменений"><code>git restore</code> — безопасное откатывание изменений<a hidden class="anchor" aria-hidden="true" href="#git-restore--безопасное-откатывание-изменений">#</a></h2>
+<h3 id="проблема-2">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема-2">#</a></h3>
+<p>До появления Git 2.23 для отмены изменений чаще всего использовали команду <code>git reset</code>.
+Однако она могла повлиять не только на рабочий каталог, но и на индекс, а в некоторых случаях даже изменить историю коммитов. Это создавало риски случайных ошибок.</p>
+<h3 id="решение-2">Решение<a hidden class="anchor" aria-hidden="true" href="#решение-2">#</a></h3>
+<p>С выходом Git 2.23 появилась команда <code>git restore</code>, которая делает процесс отката изменений проще и безопаснее.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Отменить изменения в рабочей директории</span>
+</span></span><span style="display:flex;"><span>git restore main.js
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Убрать изменения из индекса</span>
+</span></span><span style="display:flex;"><span>git restore --staged main.js
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Восстановить файл из предыдущего коммита</span>
+</span></span><span style="display:flex;"><span>git restore --source<span style="color:#f92672">=</span>HEAD~1 file.txt
+</span></span></code></pre></div><p>Команда позволяет работать только с файлами, не затрагивая управление ветками.</p>
+<hr>
+<h2 id="git-maintenance--автоматическое-обслуживание-репозитория"><code>git maintenance</code> — автоматическое обслуживание репозитория<a hidden class="anchor" aria-hidden="true" href="#git-maintenance--автоматическое-обслуживание-репозитория">#</a></h2>
+<h3 id="проблема-3">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема-3">#</a></h3>
+<p>С течением времени большие репозитории могут начать работать медленнее. Ранее для поддержания производительности необходимо было вручную запускать такие команды, как <code>git gc</code> или <code>git repack</code>.</p>
+<h3 id="решение-3">Решение<a hidden class="anchor" aria-hidden="true" href="#решение-3">#</a></h3>
+<p>С выходом Git 2.29 появилась команда <code>git maintenance</code>, которая автоматизирует процессы обслуживания репозитория:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Включить автоматическое обслуживание</span>
+</span></span><span style="display:flex;"><span>git maintenance start
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Выполнить обслуживание вручную</span>
+</span></span><span style="display:flex;"><span>git maintenance run
+</span></span></code></pre></div><p>Что она делает:</p>
+<ul>
+<li><strong>Сбор мусора</strong>: удаляет недоступные объекты, такие как удалённые коммиты.</li>
+<li><strong>Упаковка</strong>: оптимизирует хранение данных, объединяя файлы пакетов.</li>
+<li><strong>Обновление графа коммитов</strong>: ускоряет команды вроде <code>git log</code> и <code>git blame</code>.</li>
+</ul>
+<hr>
+<h2 id="более-безопасный-force-push">Более безопасный <code>force push</code><a hidden class="anchor" aria-hidden="true" href="#более-безопасный-force-push">#</a></h2>
+<h3 id="проблема-4">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема-4">#</a></h3>
+<p>Использование команды <code>git push</code> с флагом <code>--force</code> (или <code>-f</code>) перезаписывает историю и может привести к потере чужих изменений.</p>
+<h3 id="решение-4">Решение<a hidden class="anchor" aria-hidden="true" href="#решение-4">#</a></h3>
+<p>Флаг <code>--force-with-lease</code> проверяет, были ли изменения на сервере с момента вашего последнего пуша, и предотвращает случайное перезаписывание чужих коммитов:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git push --force-with-lease
+</span></span></code></pre></div><hr>
+<h2 id="просмотр-веток-или-логов-с-использованием-git-column">Просмотр веток или логов с использованием <code>git column</code><a hidden class="anchor" aria-hidden="true" href="#просмотр-веток-или-логов-с-использованием-git-column">#</a></h2>
+<h3 id="проблема-5">Проблема<a hidden class="anchor" aria-hidden="true" href="#проблема-5">#</a></h3>
+<p>Стандартный вывод <code>git branch</code> или <code>git log</code> в виде длинного списка неудобен для быстрого поиска информации.</p>
+<h3 id="решение-5">Решение<a hidden class="anchor" aria-hidden="true" href="#решение-5">#</a></h3>
+<p>Команда <code>git column</code> выводит информацию в виде столбцов, улучшая читаемость:</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+      <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/m6b3sIMZtyY?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
+    </div>
+
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git branch | git column --mode<span style="color:#f92672">=</span>column --padding<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>
+</span></span></code></pre></div><p>Теперь информация о ветках отображается компактно и удобно для просмотра.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://good-gis.github.io/">good-gis blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
